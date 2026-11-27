@@ -1,0 +1,108 @@
+<!-- @format -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD</title>
+    <link rel="stylesheet" href="./main.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <h3 class="logo"><a href="./index.html">Users</a></h3>
+
+        <div class="links">
+          <a class="link" href="#">Student</a>
+          <a class="link" href="#">Users</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="users-wrapper">
+        <div class="container">
+          <div class="users-toolbar">
+            <button type="button" id="openAddModalBtn" class="add-user-btn">
+              シ Add User
+            </button>
+          </div>
+
+          <div class="users-container"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="addUserModal" class="modal-backdrop" aria-hidden="true">
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <h3 id="modalTitle">Yangi foydalanuvchi qo'shish</h3>
+          <button
+            type="button"
+            id="closeAddModalBtn"
+            class="modal-close"
+            aria-label="Yopish"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="addUserForm" class="modal-form">
+          <div class="form-field">
+            <label for="nameInput">Ism Familiya</label>
+            <input
+              type="text"
+              id="nameInput"
+              name="name"
+              placeholder="Masalan: Javohir Karimov"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="emailInput">Email (Gmail)</label>
+            <input
+              type="email"
+              id="emailInput"
+              name="email"
+              placeholder="javohir@gmail.com"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="roleSelect">Role</label>
+            <select id="roleSelect" name="role" required>
+              <option value="admin">admin</option>
+              <option value="moderator">moderator</option>
+              <option value="user" selected>user</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="statusSelect">Holati</label>
+            <select id="statusSelect" name="status" required>
+              <option value="true" selected>Faol</option>
+              <option value="false">No faol</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="cancelAddBtn" class="btn-secondary">
+              Bekor qilish
+            </button>
+            <button type="submit" class="btn-primary">Qo'shish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
